@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>شامل | منصتك للخدمات والحاسبات</title>
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--soft:#f8fafc;--ink:#102a2a;--muted:#64748b;--primary:#0f766e;--dark:#115e59;--accent:#2563eb;--line:#e2e8f0;--danger:#b91c1c;--good:#15803d;--shadow:0 12px 32px rgba(15,23,42,.07);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.65}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.hero{background:radial-gradient(circle at 12% 15%,#1c9387 0,transparent 32%),linear-gradient(125deg,#102a43,#0f766e);color:white;padding:28px 20px 36px}
+.wrap{max-width:1160px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.logo{width:52px;height:52px;border-radius:16px;background:#ffffff20;display:grid;place-items:center;font-size:27px;border:1px solid #ffffff35}.brand h1{margin:0;font-size:29px}.brand p{margin:2px 0 0;color:#d1fae5;font-size:14px}
+.search{display:flex;gap:9px;min-width:min(100%,360px);flex:1;max-width:480px}.search input{min-width:0;flex:1;border:0;border-radius:12px;padding:12px 15px;outline:none}.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:700;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{transform:translateY(-1px);filter:brightness(.97)}.primary{background:var(--primary);color:white}.white{background:white;color:var(--ink)}.blue{background:var(--accent);color:white}.danger{color:var(--danger);background:#fef2f2;border:1px solid #fee2e2}.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.stat{padding:10px 15px;border:1px solid #ffffff35;background:#ffffff12;border-radius:13px;min-width:125px}.stat b{display:block;font-size:19px}.stat span{font-size:12px;color:#d1fae5}
+main{max-width:1160px;margin:24px auto;padding:0 18px 55px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:999px;font-weight:700}.tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.section{display:none}.section.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 16px;flex-wrap:wrap}.section-head h2{margin:0;font-size:22px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.card h3{margin:5px 0 8px}.card p{margin:0 0 15px}.tag{display:inline-block;background:#ccfbf1;color:#115e59;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}.muted{color:var(--muted);font-size:14px}.card-actions{display:flex;gap:8px;flex-wrap:wrap}.field{margin-bottom:14px}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:white;color:var(--ink);outline-color:#5eead4}.result{margin-top:14px;background:var(--soft);border:1px solid var(--line);padding:14px;border-radius:12px;min-height:54px}.result strong{color:var(--dark)}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;margin:9px 0}.list-row label{display:flex;align-items:center;gap:9px;min-width:0}.list-row.done .task-text{text-decoration:line-through;color:var(--muted)}.list-row input{accent-color:var(--primary);width:17px;height:17px}.empty{text-align:center;padding:28px;color:var(--muted);background:var(--soft);border:1px dashed #cbd5e1;border-radius:14px}
+.modal-bg{position:fixed;inset:0;background:#0f172acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal-bg.open{display:flex}.modal{background:white;border-radius:18px;padding:22px;width:min(100%,540px);max-height:90vh;overflow:auto;box-shadow:0 25px 70px #0004}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h3{margin:0}.close{border:0;background:transparent;font-size:26px;color:var(--muted)}
+.toast{position:fixed;bottom:20px;left:20px;background:#102a43;color:white;padding:12px 17px;border-radius:12px;display:none;z-index:20;box-shadow:var(--shadow)}footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:13px}
+@media(max-width:600px){.hero{padding:22px 16px 28px}.brand h1{font-size:24px}.search{max-width:none}.search .btn{white-space:nowrap;padding:10px}.stat{flex:1;min-width:100px}main{padding-inline:13px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <div class="brand"><div class="logo">ش</div><div><h1>شامل</h1><p>دليلك للخدمات والحاسبات ومتابعة الإنجاز</p></div></div>
+   <div class="search"><input id="search" type="search" placeholder="ابحث عن خدمة أو جهة..." aria-label="بحث"><button class="btn white" id="newRequestTop">＋ طلب خدمة</button></div>
+  </div>
+  <div class="hero-stats">
+   <div class="stat"><b id="serviceStat">3</b><span>خدمات متاحة</span></div>
+   <div class="stat"><b id="taskStat">0</b><span>مهام مكتملة</span></div>
+   <div class="stat"><b id="requestStat">0</b><span>طلبات مسجلة</span></div>
+  </div>
+ </div>
+</header>
+<main>
+ <nav class="tabs" aria-label="أقسام الموقع">
+  <button class="tab active" data-tab="services">الخدمات</button><button class="tab" data-tab="calculators">الحاسبات المالية</button><button class="tab" data-tab="tasks">قائمة الإنجاز</button><button class="tab" data-tab="requests">الطلبات <span id="requestCount">0</span></button>
+ </nav>
+ <section id="services" class="section active">
+  <div class="section-head"><div><h2>الجهات والخدمات</h2><p>اختر الخدمة المناسبة وسجّل طلبك لمتابعتها.</p></div></div>
+  <div class="grid" id="servicesGrid"></div>
+ </section>
+ <section id="calculators" class="section">
+  <div class="section-head"><div><h2>الحاسبات المالية</h2><p>نتائج تقديرية للتخطيط الشخصي وليست موافقة تمويلية.</p></div></div>
+  <div class="grid two">
+   <article class="card"><span class="tag">حاسبة الالتزامات</span><h3>نسبة الالتزامات من الراتب</h3>
+    <div class="field"><label for="salary">الراتب الشهري (ريال)</label><input id="salary" type="number" min="1" step="0.01" placeholder="مثال: 12000"></div>
+    <div class="field"><label for="obligations">الالتزامات الشهرية (ريال)</label><input id="obligations" type="number" min="0" step="0.01" placeholder="مثال: 2500"></div>
+    <button class="btn primary" id="salaryCalc">احسب النسبة</button><div class="result" id="salaryResult" aria-live="polite">أدخل البيانات ثم اضغط احسب.</div>
+   </article>
+   <article class="card"><span class="tag">حاسبة سداد الديون</span><h3>تقدير مدة السداد</h3>
+    <div class="field"><label for="debt">إجمالي المديونية (ريال)</label><input id="debt" type="number" min="0.01" step="0.01" placeholder="مثال: 60000"></div>
+    <div class="field"><label for="monthly">المبلغ المخصص شهرياً (ريال)</label><input id="monthly" type="number" min="0.01" step="0.01" placeholder="مثال: 2500"></div>
+    <button class="btn blue" id="debtCalc">احسب مدة السداد</button><div class="result" id="debtResult" aria-live="polite">أدخل المديونية والقسط الشهري.</div>
+   </article>
+  </div>
+ </section>
+ <section id="tasks" class="section">
+  <div class="section-head"><div><h2>قائمة الإنجاز</h2><p>أضف مهامك وحدد ما تم إنجازه.</p></div></div>
+  <div class="card"><div class="search" style="max-width:none;margin-bottom:15px"><input id="taskInput" placeholder="اكتب مهمة جديدة..."><button class="btn primary" id="addTask">إضافة</button></div><div id="taskList"></div></div>
+ </section>
+ <section id="requests" class="section">
+  <div class="section-head"><div><h2>سجل الطلبات</h2><p>الطلبات المحفوظة على هذا الجهاز.</p></div><button class="btn primary" id="newRequest">＋ طلب جديد</button></div>
+  <div class="card"><div id="requestList"></div></div>
+ </section>
+</main>
+<footer>شامل — منصة تنظيمية تجريبية. لا تمثل جهة حكومية ولا ترسل الطلبات إلى الجهات الخارجية.</footer>
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><div class="modal-head"><h3 id="modalTitle">تقديم طلب خدمة</h3><button class="close" id="closeModal" aria-label="إغلاق">×</button></div>
+  <form id="requestForm">
+   <div class="field"><label for="entity">الجهة أو القسم</label><select id="entity"><option>البنية التحتية والخدمات</option><option>الخدمات الحكومية والبلدية</option><option>المالية والائتمان</option><option>الدعم والمتابعة</option></select></div>
+   <div class="field"><label for="reqTitle">عنوان الطلب</label><input id="reqTitle" required maxlength="120" placeholder="اكتب عنواناً مختصراً"></div>
+   <div class="field"><label for="notes">التفاصيل</label><textarea id="notes" rows="4" maxlength="1000" placeholder="تفاصيل إضافية (اختياري)"></textarea></div>
+   <div class="card-actions"><button class="btn primary" type="submit">حفظ الطلب</button><button class="btn white" type="button" id="cancelModal">إلغاء</button></div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const SERVICES=[
+ {id:1,tag:"بنية تحتية",title:"الخدمات البلدية والمرافق",desc:"تنظيم ومتابعة البلاغات والخدمات العامة والبنية التحتية.",entity:"الخدمات الحكومية والبلدية"},
+ {id:2,tag:"اتصال وبيانات",title:"خدمات الاتصالات والربط",desc:"متابعة إجراءات الاشتراك والترقية والتحقق من التغطية.",entity:"البنية التحتية والخدمات"},
+ {id:3,tag:"تنظيم وتوثيق",title:"الوثائق والبيانات الرسمية",desc:"تجهيز المستندات ومراجعة قوائم التحقق قبل تقديم الطلبات.",entity:"الدعم والمتابعة"}
+];
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:fallback}catch{return fallback}}
+let tasks=load("shamel_tasks",[{id:1,text:"مراجعة البيانات والمستندات المطلوبة",done:false},{id:2,text:"حساب نسبة الالتزامات الشهرية",done:false},{id:3,text:"تحديد خطة السداد",done:false}]);
+let requests=load("shamel_requests",[]);
+function save(){try{localStorage.setItem("shamel_tasks",JSON.stringify(tasks));localStorage.setItem("shamel_requests",JSON.stringify(requests))}catch{toast("تعذر الحفظ المحلي؛ تحقق من إعدادات المتصفح.")}}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",2600)}
+function renderServices(){const q=$("search").value.trim().toLocaleLowerCase("ar");const items=SERVICES.filter(s=>(s.title+" "+s.desc+" "+s.tag).toLocaleLowerCase("ar").includes(q));$("servicesGrid").innerHTML=items.length?items.map(s=>`<article class="card"><span class="tag">${safe(s.tag)}</span><h3>${safe(s.title)}</h3><p class="muted">${safe(s.desc)}</p><button class="btn primary request-service" data-id="${s.id}">طلب هذه الخدمة</button></article>`).join(""):'<div class="empty">لا توجد خدمات مطابقة لبحثك.</div>'}
+function renderTasks(){$("taskList").innerHTML=tasks.length?tasks.map(t=>`<div class="list-row ${t.done?"done":""}"><label><input type="checkbox" data-task="${t.id}" ${t.done?"checked":""}><span class="task-text">${safe(t.text)}</span></label><button class="btn danger" data-remove-task="${t.id}">حذف</button></div>`).join(""):'<div class="empty">لا توجد مهام. أضف مهمتك الأولى.</div>';$("taskStat").textContent=tasks.filter(t=>t.done).length}
+function renderRequests(){$("requestList").innerHTML=requests.length?requests.map(r=>`<div class="list-row"><div style="min-width:0"><b>${safe(r.title)}</b><div class="muted">${safe(r.entity)} · ${safe(r.date)}</div>${r.notes?`<div class="muted">${safe(r.notes)}</div>`:""}</div><button class="btn danger" data-remove-request="${r.id}">حذف</button></div>`).join(""):'<div class="empty">لا توجد طلبات مسجلة حالياً.</div>';$("requestCount").textContent=requests.length;$("requestStat").textContent=requests.length}
+function refresh(){renderServices();renderTasks();renderRequests()}
+function openModal(entity){if(entity)$("entity").value=entity;$("modal").classList.add("open");$("reqTitle").focus()}
+function closeModal(){$("modal").classList.remove("open")}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))}));
+$("search").addEventListener("input",renderServices);
+$("servicesGrid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){const s=SERVICES.find(x=>x.id===Number(b.dataset.id));openModal(s.entity)}});
+["newRequestTop","newRequest"].forEach(id=>$(id).addEventListener("click",()=>openModal()));
+["closeModal","cancelModal"].forEach(id=>$(id).addEventListener("click",closeModal));
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("requestForm").addEventListener("submit",e=>{e.preventDefault();requests.unshift({id:Date.now(),entity:$("entity").value,title:$("reqTitle").value.trim(),notes:$("notes").value.trim(),date:new Date().toLocaleDateString("ar-SA")});save();renderRequests();e.target.reset();closeModal();toast("تم حفظ الطلب على هذا الجهاز")});
+$("addTask").addEventListener("click",()=>{const text=$("taskInput").value.trim();if(!text)return toast("اكتب وصف المهمة أولاً");tasks.push({id:Date.now(),text,done:false});$("taskInput").value="";save();renderTasks();toast("تمت إضافة المهمة")});
+$("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("addTask").click()});
+$("taskList").addEventListener("change",e=>{if(e.target.matches("[data-task]")){const t=tasks.find(x=>x.id===Number(e.target.dataset.task));if(t)t.done=e.target.checked;save();renderTasks()}});
+$("taskList").addEventListener("click",e=>{const b=e.target.closest("[data-remove-task]");if(b){tasks=tasks.filter(t=>t.id!==Number(b.dataset.removeTask));save();renderTasks()}});
+$("requestList").addEventListener("click",e=>{const b=e.target.closest("[data-remove-request]");if(b){requests=requests.filter(r=>r.id!==Number(b.dataset.removeRequest));save();renderRequests()}});
+$("salaryCalc").addEventListener("click",()=>{const salary=Number($("salary").value),ob=Number($("obligations").value||0);if(!Number.isFinite(salary)||salary<=0||!Number.isFinite(ob)||ob<0)return $("salaryResult").textContent="أدخل راتباً والتزامات صحيحة.";const ratio=ob/salary*100,cap=salary/3,remaining=Math.max(0,cap-ob);$("salaryResult").innerHTML=`نسبة الالتزامات الحالية: <strong>${ratio.toFixed(1)}%</strong><br>ثلث الراتب كمرجع حسابي: <strong>${cap.toLocaleString("ar-SA",{maximumFractionDigits:2})} ريال</strong><br>المتبقي وفق هذا الافتراض: <strong>${remaining.toLocaleString("ar-SA",{maximumFractionDigits:2})} ريال</strong><p class="muted">هذا افتراض حسابي مبسط وليس سقفاً نظامياً أو ضماناً للأهلية.</p>`});
+$("debtCalc").addEventListener("click",()=>{const debt=Number($("debt").value),monthly=Number($("monthly").value);if(!Number.isFinite(debt)||debt<=0||!Number.isFinite(monthly)||monthly<=0)return $("debtResult").textContent="أدخل مديونية وقسطاً شهرياً أكبر من صفر.";const months=Math.ceil(debt/monthly);$("debtResult").innerHTML=`المدة التقديرية: <strong>${months} شهر</strong> (نحو ${(months/12).toFixed(1)} سنة).<p class="muted">دون احتساب فوائد أو رسوم أو تغيّر الأقساط.</p>`});
+refresh();
+</script>
+</body>
+</html>
